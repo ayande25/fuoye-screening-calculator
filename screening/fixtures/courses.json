@@ -1,0 +1,758 @@
+[
+  {
+    "model": "screening.course",
+    "pk": 1,
+    "fields": {
+      "name": "Agricultural Economics and Extension",
+      "faculty": 1,
+      "last_cutoff": "57.60"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 2,
+    "fields": {
+      "name": "Animal Production and Health",
+      "faculty": 1,
+      "last_cutoff": "58.10"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 3,
+    "fields": {
+      "name": "Crop Science and Horticulture",
+      "faculty": 1,
+      "last_cutoff": "57.30"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 4,
+    "fields": {
+      "name": "Fisheries and Aquaculture",
+      "faculty": 1,
+      "last_cutoff": "57.30"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 5,
+    "fields": {
+      "name": "Food Science and Technology",
+      "faculty": 1,
+      "last_cutoff": "60.95"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 6,
+    "fields": {
+      "name": "Hospitality and Tourism Management",
+      "faculty": 1,
+      "last_cutoff": "58.45"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 7,
+    "fields": {
+      "name": "Soil Science and Land Resources Management",
+      "faculty": 1,
+      "last_cutoff": "52.40"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 8,
+    "fields": {
+      "name": "Water Resources Management and Agrometeorology",
+      "faculty": 1,
+      "last_cutoff": "52.90"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 9,
+    "fields": {
+      "name": "English and Literary Studies",
+      "faculty": 2,
+      "last_cutoff": "66.35"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 10,
+    "fields": {
+      "name": "History and International Studies",
+      "faculty": 2,
+      "last_cutoff": "67.90"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 11,
+    "fields": {
+      "name": "Linguistics and Languages",
+      "faculty": 2,
+      "last_cutoff": "63.70"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 12,
+    "fields": {
+      "name": "Philosophy",
+      "faculty": 2,
+      "last_cutoff": "60.35"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 13,
+    "fields": {
+      "name": "Religious Studies",
+      "faculty": 2,
+      "last_cutoff": "52.95"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 14,
+    "fields": {
+      "name": "Theatre and Media Arts",
+      "faculty": 2,
+      "last_cutoff": "64.40"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 15,
+    "fields": {
+      "name": "Anatomy",
+      "faculty": 3,
+      "last_cutoff": "66.15"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 16,
+    "fields": {
+      "name": "Medical Laboratory Science",
+      "faculty": 3,
+      "last_cutoff": "75.70"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 17,
+    "fields": {
+      "name": "Nursing",
+      "faculty": 3,
+      "last_cutoff": "78.55"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 18,
+    "fields": {
+      "name": "Physiology",
+      "faculty": 3,
+      "last_cutoff": "65.80"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 19,
+    "fields": {
+      "name": "Radiography and Radiation Science",
+      "faculty": 3,
+      "last_cutoff": "74.05"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 20,
+    "fields": {
+      "name": "Broadcasting",
+      "faculty": 4,
+      "last_cutoff": "61.45"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 21,
+    "fields": {
+      "name": "Journalism",
+      "faculty": 4,
+      "last_cutoff": "63.70"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 22,
+    "fields": {
+      "name": "Mass Communication",
+      "faculty": 4,
+      "last_cutoff": "68.50"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 23,
+    "fields": {
+      "name": "Public Relations",
+      "faculty": 4,
+      "last_cutoff": "61.90"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 24,
+    "fields": {
+      "name": "Computer Engineering",
+      "faculty": 5,
+      "last_cutoff": "65.90"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 25,
+    "fields": {
+      "name": "Information and Communication Engineering",
+      "faculty": 5,
+      "last_cutoff": "58.75"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 26,
+    "fields": {
+      "name": "Systems Engineering",
+      "faculty": 5,
+      "last_cutoff": "58.55"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 27,
+    "fields": {
+      "name": "Computer Science",
+      "faculty": 6,
+      "last_cutoff": "69.20"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 28,
+    "fields": {
+      "name": "Cyber Security",
+      "faculty": 6,
+      "last_cutoff": "62.25"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 29,
+    "fields": {
+      "name": "Data Science and Analytics",
+      "faculty": 6,
+      "last_cutoff": "60.50"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 30,
+    "fields": {
+      "name": "Software Engineering",
+      "faculty": 6,
+      "last_cutoff": "62.00"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 31,
+    "fields": {
+      "name": "Adult Education",
+      "faculty": 7,
+      "last_cutoff": "50.45"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 32,
+    "fields": {
+      "name": "Agricultural Education",
+      "faculty": 7,
+      "last_cutoff": "54.85"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 33,
+    "fields": {
+      "name": "Biology Education",
+      "faculty": 7,
+      "last_cutoff": "57.95"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 34,
+    "fields": {
+      "name": "Business Education",
+      "faculty": 7,
+      "last_cutoff": "60.10"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 35,
+    "fields": {
+      "name": "Chemistry Education",
+      "faculty": 7,
+      "last_cutoff": "50.30"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 36,
+    "fields": {
+      "name": "Economics Education",
+      "faculty": 7,
+      "last_cutoff": "55.65"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 37,
+    "fields": {
+      "name": "Educational Management",
+      "faculty": 7,
+      "last_cutoff": "57.50"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 38,
+    "fields": {
+      "name": "Educational Technology",
+      "faculty": 7,
+      "last_cutoff": "52.50"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 39,
+    "fields": {
+      "name": "English Language Education",
+      "faculty": 7,
+      "last_cutoff": "59.20"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 40,
+    "fields": {
+      "name": "Guidance and Counselling",
+      "faculty": 7,
+      "last_cutoff": "59.05"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 41,
+    "fields": {
+      "name": "Health Education",
+      "faculty": 7,
+      "last_cutoff": "57.95"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 42,
+    "fields": {
+      "name": "Human Kinetics",
+      "faculty": 7,
+      "last_cutoff": "54.90"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 43,
+    "fields": {
+      "name": "Library and Information Science",
+      "faculty": 7,
+      "last_cutoff": "61.10"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 44,
+    "fields": {
+      "name": "Mathematics Education",
+      "faculty": 7,
+      "last_cutoff": "52.80"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 45,
+    "fields": {
+      "name": "Physics Education",
+      "faculty": 7,
+      "last_cutoff": "53.50"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 46,
+    "fields": {
+      "name": "Primary Education",
+      "faculty": 7,
+      "last_cutoff": "55.50"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 47,
+    "fields": {
+      "name": "Agricultural Engineering",
+      "faculty": 8,
+      "last_cutoff": "58.90"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 48,
+    "fields": {
+      "name": "Civil Engineering",
+      "faculty": 8,
+      "last_cutoff": "66.25"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 49,
+    "fields": {
+      "name": "Electrical and Electronics Engineering",
+      "faculty": 8,
+      "last_cutoff": "66.00"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 50,
+    "fields": {
+      "name": "Materials and Metallurgical Engineering",
+      "faculty": 8,
+      "last_cutoff": "59.45"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 51,
+    "fields": {
+      "name": "Mechanical Engineering",
+      "faculty": 8,
+      "last_cutoff": "66.40"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 52,
+    "fields": {
+      "name": "Mechatronics Engineering",
+      "faculty": 8,
+      "last_cutoff": "69.85"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 53,
+    "fields": {
+      "name": "Architecture",
+      "faculty": 9,
+      "last_cutoff": "64.70"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 54,
+    "fields": {
+      "name": "Building",
+      "faculty": 9,
+      "last_cutoff": "60.10"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 55,
+    "fields": {
+      "name": "Estate Management",
+      "faculty": 9,
+      "last_cutoff": "59.80"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 56,
+    "fields": {
+      "name": "Quantity Surveying",
+      "faculty": 9,
+      "last_cutoff": "59.45"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 57,
+    "fields": {
+      "name": "Surveying and Geoinformatics",
+      "faculty": 9,
+      "last_cutoff": "60.20"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 58,
+    "fields": {
+      "name": "Urban and Regional Planning",
+      "faculty": 9,
+      "last_cutoff": "54.25"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 59,
+    "fields": {
+      "name": "Law",
+      "faculty": 10,
+      "last_cutoff": "77.75"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 60,
+    "fields": {
+      "name": "Animal and Environmental Biology",
+      "faculty": 11,
+      "last_cutoff": "57.70"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 61,
+    "fields": {
+      "name": "Biochemistry",
+      "faculty": 11,
+      "last_cutoff": "64.40"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 62,
+    "fields": {
+      "name": "Environmental Management and Toxicology",
+      "faculty": 11,
+      "last_cutoff": "60.75"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 63,
+    "fields": {
+      "name": "Microbiology",
+      "faculty": 11,
+      "last_cutoff": "63.95"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 64,
+    "fields": {
+      "name": "Plant Science and Biotechnology",
+      "faculty": 11,
+      "last_cutoff": "58.85"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 65,
+    "fields": {
+      "name": "Accounting",
+      "faculty": 12,
+      "last_cutoff": "71.25"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 66,
+    "fields": {
+      "name": "Business Administration",
+      "faculty": 12,
+      "last_cutoff": "66.05"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 67,
+    "fields": {
+      "name": "Finance",
+      "faculty": 12,
+      "last_cutoff": "64.05"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 68,
+    "fields": {
+      "name": "Public Administration",
+      "faculty": 12,
+      "last_cutoff": "63.65"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 69,
+    "fields": {
+      "name": "Medicine and Surgery",
+      "faculty": 13,
+      "last_cutoff": "84.65"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 70,
+    "fields": {
+      "name": "Doctor of Pharmacy",
+      "faculty": 14,
+      "last_cutoff": "78.00"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 71,
+    "fields": {
+      "name": "Chemistry",
+      "faculty": 15,
+      "last_cutoff": "56.55"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 72,
+    "fields": {
+      "name": "Geology",
+      "faculty": 15,
+      "last_cutoff": "56.30"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 73,
+    "fields": {
+      "name": "Geophysics",
+      "faculty": 15,
+      "last_cutoff": "55.80"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 74,
+    "fields": {
+      "name": "Industrial Chemistry",
+      "faculty": 15,
+      "last_cutoff": "57.45"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 75,
+    "fields": {
+      "name": "Mathematics",
+      "faculty": 15,
+      "last_cutoff": "56.85"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 76,
+    "fields": {
+      "name": "Physics",
+      "faculty": 15,
+      "last_cutoff": "54.40"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 77,
+    "fields": {
+      "name": "Statistics",
+      "faculty": 15,
+      "last_cutoff": "54.80"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 78,
+    "fields": {
+      "name": "Criminology and Security Studies",
+      "faculty": 16,
+      "last_cutoff": "70.00"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 79,
+    "fields": {
+      "name": "Demography and Social Statistics",
+      "faculty": 16,
+      "last_cutoff": "52.00"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 80,
+    "fields": {
+      "name": "Economics and Development Studies",
+      "faculty": 16,
+      "last_cutoff": "64.55"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 81,
+    "fields": {
+      "name": "Peace and Conflict Studies",
+      "faculty": 16,
+      "last_cutoff": "62.45"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 82,
+    "fields": {
+      "name": "Political Science",
+      "faculty": 16,
+      "last_cutoff": "67.05"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 83,
+    "fields": {
+      "name": "Psychology",
+      "faculty": 16,
+      "last_cutoff": "56.85"
+    }
+  },
+  {
+    "model": "screening.course",
+    "pk": 84,
+    "fields": {
+      "name": "Sociology",
+      "faculty": 16,
+      "last_cutoff": "63.95"
+    }
+  }
+]

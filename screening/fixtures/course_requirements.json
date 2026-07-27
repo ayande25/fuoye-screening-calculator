@@ -1,0 +1,14 @@
+[
+    {
+        "model": "screening.courserequirement",
+        "pk": 1,
+        "fields": {
+            "course": 1,
+            "subject": 11,
+            "is_compulsory": true,
+            "group": 1,
+            "order": 1,
+            "alternative_subjects": []
+        }
+    }
+]

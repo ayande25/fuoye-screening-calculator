@@ -1,0 +1,114 @@
+[
+    {
+        "model": "screening.faculty",
+        "pk": 1,
+        "fields": {
+            "name": "Agriculture"
+        }
+    },
+    {
+        "model": "screening.faculty",
+        "pk": 2,
+        "fields": {
+            "name": "Arts"
+        }
+    },
+    {
+        "model": "screening.faculty",
+        "pk": 3,
+        "fields": {
+            "name": "Basic Medical Sciences"
+        }
+    },
+    {
+        "model": "screening.faculty",
+        "pk": 4,
+        "fields": {
+            "name": "Communication and Media Studies"
+        }
+    },
+    {
+        "model": "screening.faculty",
+        "pk": 5,
+        "fields": {
+            "name": "Computer and Information Engineering"
+        }
+    },
+    {
+        "model": "screening.faculty",
+        "pk": 6,
+        "fields": {
+            "name": "Computing"
+        }
+    },
+    {
+        "model": "screening.faculty",
+        "pk": 7,
+        "fields": {
+            "name": "Education"
+        }
+    },
+    {
+        "model": "screening.faculty",
+        "pk": 8,
+        "fields": {
+            "name": "Engineering"
+        }
+    },
+    {
+        "model": "screening.faculty",
+        "pk": 9,
+        "fields": {
+            "name": "Environmental Design and Management"
+        }
+    },
+    {
+        "model": "screening.faculty",
+        "pk": 10,
+        "fields": {
+            "name": "Law"
+        }
+    },
+    {
+        "model": "screening.faculty",
+        "pk": 11,
+        "fields": {
+            "name": "Life Sciences"
+        }
+    },
+    {
+        "model": "screening.faculty",
+        "pk": 12,
+        "fields": {
+            "name": "Management Sciences"
+        }
+    },
+    {
+        "model": "screening.faculty",
+        "pk": 13,
+        "fields": {
+            "name": "Medicine"
+        }
+    },
+    {
+        "model": "screening.faculty",
+        "pk": 14,
+        "fields": {
+            "name": "Pharmacy"
+        }
+    },
+    {
+        "model": "screening.faculty",
+        "pk": 15,
+        "fields": {
+            "name": "Physical Sciences"
+        }
+    },
+    {
+        "model": "screening.faculty",
+        "pk": 16,
+        "fields": {
+            "name": "Social Sciences"
+        }
+    }
+]
