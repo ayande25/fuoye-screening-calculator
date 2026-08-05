@@ -1,407 +1,116 @@
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html>
 
-{% block content %}
+<head>
 
-<div class="container mt-5">
+<title>FUOYE Screening Calculator</title>
 
-<div class="card shadow">
+<style>
 
-<div class="card-body">
+body{
+    font-family: Arial;
+    background:#f5f5f5;
+}
 
 
-<h2 class="text-center mb-4">
-FUOYE Screening Point Calculator
+.container{
+
+    width:500px;
+    margin:50px auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+
+}
+
+
+select,button{
+
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+
+}
+
+
+button{
+
+    background:green;
+    color:white;
+    border:none;
+    cursor:pointer;
+
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h2>
+FUOYE Screening Calculator
 </h2>
 
 
-<div class="alert alert-warning">
 
-<strong>Disclaimer:</strong>
+<form method="POST" action="{% url 'course_checker' %}">
 
-This calculator is an independent tool created to estimate FUOYE screening points.
-It is not the official FUOYE screening portal.
-
-</div>
-
-
-
-<form method="post">
 
 {% csrf_token %}
 
 
-
-<div class="mb-3">
-
-<label class="fw-bold">
-Course
-</label>
-
-{{ form.course }}
-
-</div>
-
-
-
-
-<div class="mb-3">
-
-<label class="fw-bold">
-JAMB Score
-</label>
-
-{{ form.jamb_score }}
-
-</div>
-
-
-
-
-<div class="mb-3">
-
-<label class="fw-bold">
-Number of O'Level Sittings
+<label>
+Select Course
 </label>
 
 
-{% for radio in form.sittings %}
+<select name="course">
 
-<div class="form-check">
 
-{{ radio.tag }}
+<option>
+Choose Course
+</option>
 
-<label class="form-check-label">
 
-{{ radio.choice_label }}
+{% for course in courses %}
 
-</label>
+<option value="{{course.id}}">
 
-</div>
+{{course.name}}
+
+</option>
+
 
 {% endfor %}
 
 
-</div>
+</select>
 
 
 
+<button type="submit">
 
-
-<div class="mb-3">
-
-<label class="fw-bold">
-English Language
-</label>
-
-{{ form.english }}
-
-</div>
-
-
-
-
-
-<div class="mb-3">
-
-<label class="fw-bold">
-Mathematics
-</label>
-
-{{ form.mathematics }}
-
-</div>
-
-
-
-
-
-<div class="mb-3">
-
-<label id="subject3-label" class="fw-bold">
-Subject 3
-</label>
-
-{{ form.subject3 }}
-
-</div>
-
-
-
-
-
-<div class="mb-3">
-
-<label id="subject4-label" class="fw-bold">
-Subject 4
-</label>
-
-{{ form.subject4 }}
-
-</div>
-
-
-
-
-
-<div class="mb-3">
-
-<label id="subject5-label" class="fw-bold">
-Subject 5
-</label>
-
-{{ form.subject5 }}
-
-</div>
-
-
-
-
-
-<button type="submit" class="btn btn-success w-100">
-
-Calculate Screening Point
+Continue
 
 </button>
+
 
 
 </form>
 
 
-
-
-
-{% if result %}
-
-<hr>
-
-
-
-<div class="card border-success mt-4">
-
-
-<div class="card-header bg-success text-white">
-
-<h4 class="mb-0">
-
-Your Screening Result
-
-</h4>
-
 </div>
 
 
+</body>
 
 
-<div class="card-body">
-
-
-<p>
-<b>Course:</b> {{ result.course }}
-</p>
-
-
-<p>
-<b>Faculty:</b> {{ result.faculty }}
-</p>
-
-
-<p>
-<b>JAMB Score:</b> {{ result.jamb_score }}
-</p>
-
-
-<p>
-<b>JAMB Points:</b> {{ result.jamb_points }}
-</p>
-
-
-<p>
-<b>O'Level Points:</b> {{ result.olevel_points }}
-</p>
-
-
-<p>
-<b>Sitting Points:</b> {{ result.sitting_points }}
-</p>
-
-
-<p>
-<b>Total Aggregate:</b> {{ result.aggregate }}
-</p>
-
-
-<p>
-<b>Previous Cutoff:</b> {{ result.cutoff }}
-</p>
-
-
-
-
-{% if result.qualified %}
-
-<div class="alert alert-success">
-
-LIKELY TO BE ADMITTED
-
-</div>
-
-
-{% else %}
-
-
-<div class="alert alert-danger">
-
-BELOW PREVIOUS CUTOFF
-
-</div>
-
-
-{% endif %}
-
-
-
-</div>
-
-</div>
-
-
-{% endif %}
-
-
-
-</div>
-
-</div>
-
-</div>
-
-
-
-
-
-<script>
-
-document.addEventListener("DOMContentLoaded", function(){
-
-
-const courseSelect = document.getElementById("id_course");
-
-
-const subject3Label = document.getElementById("subject3-label");
-
-const subject4Label = document.getElementById("subject4-label");
-
-const subject5Label = document.getElementById("subject5-label");
-
-
-
-
-
-function loadSubjects(){
-
-
-let courseId = courseSelect.value;
-
-
-
-if(!courseId){
-
-return;
-
-}
-
-
-
-
-fetch(`/course-subjects/${courseId}/`)
-
-
-.then(response => response.json())
-
-
-.then(data => {
-
-
-console.log(data);
-
-
-
-
-let subject3 = data.find(
-item => item.order === 3
-);
-
-
-let subject4 = data.find(
-item => item.order === 4
-);
-
-
-let subject5 = data.find(
-item => item.order === 5
-);
-
-
-
-
-
-subject3Label.textContent = subject3
-? subject3.name
-: "Subject 3";
-
-
-
-subject4Label.textContent = subject4
-? subject4.name
-: "Subject 4";
-
-
-
-subject5Label.textContent = subject5
-? subject5.name
-: "Subject 5";
-
-
-
-})
-
-
-
-.catch(error => {
-
-console.log(error);
-
-});
-
-
-}
-
-
-
-
-
-courseSelect.addEventListener(
-"change",
-loadSubjects
-);
-
-
-
-
-
-if(courseSelect.value){
-
-loadSubjects();
-
-}
-
-
-
-});
-
-
-</script>
-
-
-
-{% endblock %}
+</html>

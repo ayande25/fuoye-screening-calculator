@@ -1,193 +1,337 @@
 from django.core.management.base import BaseCommand
-from screening.models import Faculty, Subject, Course, CourseRequirement
+
+from screening.models import (
+    Faculty,
+    Subject,
+    Course,
+    RequirementGroup,
+    RequirementSubject,
+)
+
 
 
 ENGINEERING = [
+
     {
-        "course": "Agricultural and Bio-resources Engineering",
+        "course": " Agricultural and Bio-resources Engineering",
         "cutoff": 58.90,
-        "subjects": [
+        "compulsory": [
             "English Language",
             "Mathematics",
             "Chemistry",
             "Physics",
-            (
-                "Biology",
-                "Agricultural Science",
-                "Further Mathematics",
-                "Technical Drawing",
-            ),
+        ],
+        "alternatives": [
+            "Further Mathematics",
+            "Technical Drawing",
+            "Building and Engineering Drawing",
+            "Biology",
+            "Agricultural Science",
         ],
     },
+
+
     {
         "course": "Civil Engineering",
         "cutoff": 66.25,
-        "subjects": [
+        "compulsory": [
             "English Language",
             "Mathematics",
             "Chemistry",
             "Physics",
-            (
-                "Further Mathematics",
-                "Technical Drawing",
-                "Biology",
-                "Agricultural Science",
-            ),
+        ],
+        "alternatives": [
+            "Further Mathematics",
+            "Technical Drawing",
+            "Building and Engineering Drawing",
+            "Biology",
+            "Agricultural Science",
         ],
     },
+
+
     {
         "course": "Computer Engineering",
         "cutoff": 65.90,
-        "subjects": [
+        "compulsory": [
             "English Language",
             "Mathematics",
             "Chemistry",
             "Physics",
-            (
-                "Further Mathematics",
-                "Technical Drawing",
-                "Biology",
-                "Agricultural Science",
-            ),
+        ],
+        "alternatives": [
+            "Further Mathematics",
+            "Technical Drawing",
+            "Building and Engineering Drawing",
+            "Biology",
+            "Agricultural Science",
         ],
     },
+
+
     {
         "course": "Electrical and Electronics Engineering",
         "cutoff": 66.00,
-        "subjects": [
+        "compulsory": [
             "English Language",
             "Mathematics",
             "Chemistry",
             "Physics",
-            (
-                "Further Mathematics",
-                "Technical Drawing",
-                "Biology",
-                "Agricultural Science",
-            ),
+        ],
+        "alternatives": [
+            "Further Mathematics",
+            "Technical Drawing",
+            "Building and Engineering Drawing",
+            "Biology",
+            "Agricultural Science",
         ],
     },
+
+
     {
         "course": "Mechanical Engineering",
         "cutoff": 66.40,
-        "subjects": [
+        "compulsory": [
             "English Language",
             "Mathematics",
             "Chemistry",
             "Physics",
-            (
-                "Further Mathematics",
-                "Technical Drawing",
-                "Biology",
-                "Agricultural Science",
-            ),
+        ],
+        "alternatives": [
+            "Further Mathematics",
+            "Technical Drawing",
+            "Building and Engineering Drawing",
+            "Biology",
+            "Agricultural Science",
         ],
     },
+
+
     {
         "course": "Mechatronics Engineering",
         "cutoff": 69.85,
-        "subjects": [
+        "compulsory": [
             "English Language",
             "Mathematics",
             "Chemistry",
             "Physics",
-            (
-                "Further Mathematics",
-                "Technical Drawing",
-                "Biology",
-                "Agricultural Science",
-            ),
+        ],
+        "alternatives": [
+            "Further Mathematics",
+            "Technical Drawing",
+            "Building and Engineering Drawing",
+            "Biology",
+            "Agricultural Science",
         ],
     },
+
+
     {
         "course": "Materials and Metallurgical Engineering",
         "cutoff": 59.45,
-        "subjects": [
+        "compulsory": [
             "English Language",
             "Mathematics",
             "Chemistry",
             "Physics",
-            (
-                "Further Mathematics",
-                "Technical Drawing",
-                "Biology",
-                "Agricultural Science",
-            ),
+        ],
+        "alternatives": [
+            "Further Mathematics",
+            "Technical Drawing",
+            "Building and Engineering Drawing",
+            "Biology",
+            "Agricultural Science",
         ],
     },
+
 ]
 
 
+
+
 class Command(BaseCommand):
-    help = "Import FUOYE Engineering courses"
+
+    help = "Seed Engineering courses"
+
+
 
     def handle(self, *args, **kwargs):
 
+
         faculty, _ = Faculty.objects.get_or_create(
+
             name="Engineering"
+
         )
+
+
 
         for item in ENGINEERING:
 
+
             course, _ = Course.objects.get_or_create(
+
                 name=item["course"],
+
                 defaults={
+
                     "faculty": faculty,
+
                     "last_cutoff": item["cutoff"],
-                },
+
+                }
+
             )
 
-            # Update existing course
+
+
             course.faculty = faculty
+
             course.last_cutoff = item["cutoff"]
+
             course.save()
 
-            # Remove existing requirements
-            CourseRequirement.objects.filter(
-                course=course
-            ).delete()
 
-            # Create new requirements
-            for order, subject_data in enumerate(
-                item["subjects"], start=1
-            ):
 
-                if isinstance(subject_data, tuple):
 
-                    primary = Subject.objects.get(
-                        name=subject_data[0]
+            # Prevent duplicate requirements
+
+            if course.requirement_groups.exists():
+
+
+                self.stdout.write(
+
+                    self.style.WARNING(
+
+                        f"⚠ {item['course']} already has requirements. Skipped."
+
                     )
 
-                    requirement = CourseRequirement.objects.create(
-                        course=course,
-                        subject=primary,
-                        order=order,
-                    )
+                )
 
-                    for alt_name in subject_data[1:]:
+                continue
 
-                        alternative = Subject.objects.get(
-                            name=alt_name
-                        )
 
-                        requirement.alternative_subjects.add(
-                            alternative
-                        )
 
-                else:
 
-                    subject = Subject.objects.get(
-                        name=subject_data
-                    )
 
-                    CourseRequirement.objects.create(
-                        course=course,
-                        subject=subject,
-                        order=order,
-                    )
+            order = 1
+
+
+
+
+            # COMPULSORY SUBJECTS
+
+            for subject_name in item["compulsory"]:
+
+
+
+                group = RequirementGroup.objects.create(
+
+                    course=course,
+
+                    name=subject_name,
+
+                    group_type="COMPULSORY",
+
+                    required_number=1,
+
+                    order=order
+
+                )
+
+
+
+                subject, _ = Subject.objects.get_or_create(
+
+                    name=subject_name
+
+                )
+
+
+
+                RequirementSubject.objects.create(
+
+                    group=group,
+
+                    subject=subject
+
+                )
+
+
+
+                order += 1
+
+
+
+
+
+
+            # ALTERNATIVE SUBJECT GROUP
+
+
+            alternative_group = RequirementGroup.objects.create(
+
+                course=course,
+
+                name="Choose one alternative subject",
+
+                group_type="ALTERNATIVE",
+
+                required_number=1,
+
+                order=order
+
+            )
+
+
+
+
+
+            for subject_name in item["alternatives"]:
+
+
+
+                subject, _ = Subject.objects.get_or_create(
+
+                    name=subject_name
+
+                )
+
+
+
+                RequirementSubject.objects.create(
+
+                    group=alternative_group,
+
+                    subject=subject
+
+                )
+
+
+
+
+
+
+            self.stdout.write(
+
+                self.style.SUCCESS(
+
+                    f"✓ {item['course']} seeded successfully."
+
+                )
+
+            )
+
+
+
 
         self.stdout.write(
+
             self.style.SUCCESS(
-                "Engineering courses imported successfully!"
+
+                "Engineering Faculty completed successfully!"
+
             )
+
         )

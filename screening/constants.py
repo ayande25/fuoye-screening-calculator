@@ -1,4 +1,5 @@
 GRADE_POINTS = {
+
     "A1": 6,
     "B2": 5,
     "B3": 4,
@@ -8,9 +9,15 @@ GRADE_POINTS = {
     "D7": 0,
     "E8": 0,
     "F9": 0,
+
 }
 
+
+
 SITTING_POINTS = {
+
     "1": 10,
+
     "2": 6,
+
 }

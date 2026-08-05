@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>FUOYE Screening Point Calculator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
+
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+
+body{
+
+    font-family:"Poppins",sans-serif;
+    background:#f1f5f9;
+    margin:0;
+    color:#1e293b;
+
+}
+
+
+
+.container{
+
+    max-width:1100px;
+    width:92%;
+    margin:40px auto;
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+
+}
+
+
+
+
+.header{
+
+    text-align:center;
+    margin-bottom:30px;
+
+}
+
+
+
+.header h1{
+
+    font-size:34px;
+    margin:0;
+    font-weight:700;
+    color:#166534;
+
+}
+
+
+
+.header p{
+
+    margin-top:8px;
+    color:#64748b;
+
+}
+
+
+
+
+.notice{
+
+    background:#fef3c7;
+    color:#92400e;
+    padding:18px;
+    border-radius:12px;
+    border-left:5px solid #f59e0b;
+    line-height:1.6;
+    margin-bottom:30px;
+
+}
+
+
+
+
+.form-grid{
+
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+
+}
+
+
+
+
+.input-card{
+
+    background:#f8fafc;
+    padding:20px;
+    border-radius:15px;
+    border:1px solid #e2e8f0;
+
+}
+
+
+
+label{
+
+    display:block;
+    font-weight:600;
+    margin-bottom:8px;
+
+}
+
+
+
+input,
+select{
+
+    width:100%;
+    padding:13px;
+    border-radius:10px;
+    border:1px solid #cbd5e1;
+    font-family:"Poppins";
+    font-size:14px;
+    background:white;
+
+}
+
+
+
+input:focus,
+select:focus{
+
+    outline:none;
+    border-color:#16a34a;
+    box-shadow:0 0 0 3px rgba(22,163,74,0.15);
+
+}
+
+
+
+
+
+.section-title{
+
+    margin-top:40px;
+    margin-bottom:20px;
+    font-size:22px;
+    font-weight:700;
+    color:#166534;
+
+}
+
+
+
+
+
+.subject-table{
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+
+}
+
+
+
+
+.box{
+
+    background:#ffffff;
+    border:1px solid #e2e8f0;
+    border-radius:15px;
+    padding:20px;
+
+}
+
+
+
+
+.box h3{
+
+    margin-top:0;
+    padding-bottom:12px;
+    border-bottom:1px solid #e2e8f0;
+    color:#166534;
+
+}
+
+
+
+
+.subject-row{
+
+    margin-bottom:15px;
+
+}
+
+
+
+
+
+button{
+
+    width:100%;
+    margin-top:35px;
+    padding:16px;
+    border:none;
+    border-radius:12px;
+    background:#15803d;
+    color:white;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+
+}
+
+
+
+button:hover{
+
+    background:#166534;
+    transform:translateY(-2px);
+
+}
+
+
+
+
+
+.result-card{
+
+    margin-top:35px;
+    padding:25px;
+    background:#f8fafc;
+    border-radius:15px;
+    border:1px solid #e2e8f0;
+
+}
+
+
+
+
+.status{
+
+    padding:14px;
+    border-radius:10px;
+    text-align:center;
+
+}
+
+
+
+
+.strong-chance{
+
+    background:#dcfce7;
+    color:#166534;
+
+}
+
+
+
+.qualified{
+
+    background:#d1fae5;
+    color:#047857;
+
+}
+
+
+
+.close-cutoff{
+
+    background:#fef3c7;
+    color:#92400e;
+
+}
+
+
+
+.not-qualified{
+
+    background:#fee2e2;
+    color:#b91c1c;
+
+}
+
+
+
+
+@media(max-width:768px){
+
+
+.container{
+
+    width:95%;
+    padding:20px;
+
+}
+
+
+
+.form-grid,
+.subject-table{
+
+    grid-template-columns:1fr;
+
+}
+
+
+
+.header h1{
+
+    font-size:25px;
+
+}
+
+
+}
+
+
+</style>
+
+
+</head>
+<body>
+
+
+<div class="container">
+
+
+
+<div class="header">
+
+<h1>
+FUOYE Screening Point Calculator
+</h1>
+
+
+<p>
+Estimate your FUOYE screening score easily
+</p>
+
+
+</div>
+
+
+
+
+<div class="notice">
+
+This calculator is an independent project created to estimate FUOYE screening points.
+It is not the official FUOYE screening portal.
+
+</div>
+
+
+
+
+
+<form method="POST">
+
+
+{% csrf_token %}
+
+
+
+
+
+<div class="form-grid">
+
+
+
+<div class="input-card">
+
+
+<label>
+Search Course
+</label>
+
+
+<input
+
+type="text"
+
+id="courseSearch"
+
+placeholder="Search for your course..."
+
+>
+
+
+
+
+</div>
+
+
+
+
+
+<div class="input-card">
+
+
+<label>
+Course
+</label>
+
+
+<select
+
+name="course"
+
+id="course"
+
+required
+
+>
+
+
+<option value="">
+
+Select Course
+
+</option>
+
+
+
+{% for course in courses %}
+
+
+<option value="{{course.id}}">
+
+{{course.name}}
+
+</option>
+
+
+{% endfor %}
+
+
+
+</select>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="input-card">
+
+
+<label>
+JAMB Score
+</label>
+
+
+<input
+
+type="number"
+
+name="jamb_score"
+
+min="0"
+
+max="400"
+
+placeholder="Enter JAMB score"
+
+required
+
+>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="input-card">
+
+
+<label>
+O'Level Sitting
+</label>
+
+
+
+<select
+
+name="sitting"
+
+required
+
+>
+
+
+<option value="">
+
+Select Sitting
+
+</option>
+
+
+<option value="1">
+
+One Sitting (+10)
+
+</option>
+
+
+<option value="2">
+
+Two Sittings (+6)
+
+</option>
+
+
+
+</select>
+
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="section-title">
+
+O'Level Subjects & Grades
+
+</div>
+
+
+
+
+
+
+
+<div class="subject-table">
+
+
+
+
+
+<div class="box">
+
+
+<h3>
+
+Subjects
+
+</h3>
+
+
+
+<div id="subjects-container">
+
+
+<p>
+
+Select a course first
+
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="box">
+
+
+<h3>
+
+Grades
+
+</h3>
+
+
+
+<div id="grades-container">
+
+
+<p>
+
+Select a course first
+
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+{% if result %}
+
+
+
+<div class="result-card">
+
+
+
+<h2>
+
+Screening Result
+
+</h2>
+
+
+
+
+
+<p>
+
+<strong>
+Course:
+</strong>
+
+{{selected_course.name}}
+
+</p>
+
+
+
+
+
+<p>
+
+<strong>
+JAMB Point:
+</strong>
+
+{{result.jamb_point}}
+
+</p>
+
+
+
+
+
+<p>
+
+<strong>
+O'Level Point:
+</strong>
+
+{{result.olevel_point}}
+
+</p>
+
+
+
+
+
+<p>
+
+<strong>
+Sitting Point:
+</strong>
+
+{{result.sitting_point}}
+
+</p>
+
+
+
+
+
+<hr>
+
+
+
+
+
+<h3>
+
+Total Screening Point:
+
+{{result.total}}
+
+</h3>
+
+
+
+
+
+<p>
+
+<strong>
+Cutoff:
+</strong>
+
+{{cutoff}}
+
+</p>
+
+
+
+
+
+<p>
+
+<strong>
+Difference:
+</strong>
+
+{{difference}}
+
+</p>
+
+
+
+
+
+<h3 class="status">
+
+{{status}}
+
+</h3>
+
+
+
+</div>
+
+
+
+{% endif %}
+
+
+
+
+
+
+
+
+<button type="submit">
+
+Calculate Screening Point
+
+</button>
+
+
+
+
+
+
+
+</form>
+
+
+
+</div>
+<script>
+
+
+// =====================================
+// COURSE SEARCH
+// =====================================
+
+
+const courseSearch = document.getElementById(
+    "courseSearch"
+);
+
+
+const courseSelect = document.getElementById(
+    "course"
+);
+
+
+
+const courseList = Array.from(
+    courseSelect.options
+)
+
+.filter(option => option.value !== "")
+
+.map(option => ({
+
+    id: option.value,
+    name: option.text.trim()
+
+}));
+
+
+
+
+
+const fuse = new Fuse(
+
+    courseList,
+
+    {
+        keys:["name"],
+        threshold:0.3
+    }
+
+);
+
+
+
+
+
+courseSearch.addEventListener(
+
+"input",
+
+function(){
+
+
+    let searchValue =
+    this.value.trim();
+
+
+
+
+    Array.from(courseSelect.options)
+    .forEach(option=>{
+
+        option.style.display="";
+
+    });
+
+
+
+
+
+    if(searchValue===""){
+
+        return;
+
+    }
+
+
+
+
+
+    let results =
+    fuse.search(searchValue);
+
+
+
+
+    let matched =
+    results.map(
+        item=>item.item.id
+    );
+
+
+
+
+
+    Array.from(courseSelect.options)
+    .forEach(option=>{
+
+
+        if(option.value===""){
+
+            return;
+
+        }
+
+
+
+        option.style.display =
+        matched.includes(option.value)
+        ? ""
+        : "none";
+
+
+    });
+
+
+
+});
+
+
+
+
+
+
+
+
+
+// =====================================
+// LOAD COURSE REQUIREMENTS
+// =====================================
+
+
+
+courseSelect.addEventListener(
+
+"change",
+
+function(){
+
+
+let courseId=this.value;
+
+
+
+let subjectsBox =
+document.getElementById(
+"subjects-container"
+);
+
+
+
+let gradesBox =
+document.getElementById(
+"grades-container"
+);
+
+
+
+
+
+if(!courseId){
+
+    return;
+
+}
+
+
+
+
+subjectsBox.innerHTML =
+
+"<p>Loading subjects...</p>";
+
+
+
+gradesBox.innerHTML =
+
+"<p>Loading grades...</p>";
+
+
+
+
+
+
+
+fetch(`/requirements/${courseId}/`)
+
+
+
+.then(response=>{
+
+
+    if(!response.ok){
+
+        throw new Error(
+            "Unable to load requirements"
+        );
+
+    }
+
+
+    return response.json();
+
+
+})
+
+
+
+.then(data=>{
+
+
+subjectsBox.innerHTML="";
+
+gradesBox.innerHTML="";
+
+
+
+
+
+if(
+!data.subjects ||
+data.subjects.length===0
+){
+
+
+subjectsBox.innerHTML=
+
+"<p>No requirements found</p>";
+
+
+gradesBox.innerHTML=
+
+"<p>No grades available</p>";
+
+
+return;
+
+
+}
+
+
+
+
+
+
+
+data.subjects.forEach(requirement=>{
+
+
+let position =
+requirement.position;
+
+
+
+
+
+
+// ============================
+// COMPULSORY SUBJECT
+// ============================
+
+
+if(
+requirement.type==="COMPULSORY"
+){
+
+
+
+subjectsBox.innerHTML += `
+
+
+<div class="subject-row">
+
+
+<label>
+
+Subject ${position}
+
+</label>
+
+
+<select disabled>
+
+
+<option>
+
+${requirement.name}
+
+</option>
+
+
+</select>
+
+
+</div>
+
+
+`;
+
+
+
+
+
+gradesBox.innerHTML += `
+
+
+<div class="subject-row">
+
+
+<label>
+
+Grade ${position}
+
+</label>
+
+
+
+<select
+
+name="grade_${position}"
+
+required
+
+>
+
+
+<option value="">
+
+Select Grade
+
+</option>
+
+
+<option>A1</option>
+<option>B2</option>
+<option>B3</option>
+<option>C4</option>
+<option>C5</option>
+<option>C6</option>
+<option>D7</option>
+<option>E8</option>
+<option>F9</option>
+
+
+
+</select>
+
+
+
+</div>
+
+
+`;
+
+
+
+}
+
+
+
+
+
+
+
+
+// ============================
+// ALTERNATIVE SUBJECT
+// ============================
+
+
+if(
+requirement.type==="ALTERNATIVE"
+){
+
+
+
+let options="";
+
+
+
+
+
+requirement.options.forEach(subject=>{
+
+
+options += `
+
+
+<option value="${subject.id}">
+
+${subject.name}
+
+</option>
+
+
+`;
+
+
+});
+
+
+
+
+
+
+
+for(
+let i=0;
+i<requirement.required_number;
+i++
+){
+
+
+
+let subjectNumber =
+position+i;
+
+
+
+
+
+
+subjectsBox.innerHTML += `
+
+
+<div class="subject-row">
+
+
+<label>
+
+Subject ${subjectNumber}
+
+</label>
+
+
+
+<select
+
+name="alternative_${position}_${i}"
+
+class="alternative-select"
+
+required
+
+>
+
+
+<option value="">
+
+Choose Alternative Subject
+
+</option>
+
+
+${options}
+
+
+</select>
+
+
+</div>
+
+
+`;
+
+
+
+
+
+
+gradesBox.innerHTML += `
+
+
+<div class="subject-row">
+
+
+<label>
+
+Grade ${subjectNumber}
+
+</label>
+
+
+
+<select
+
+name="alternative_grade_${position}_${i}"
+
+required
+
+>
+
+
+<option value="">
+
+Select Grade
+
+</option>
+
+
+<option>A1</option>
+<option>B2</option>
+<option>B3</option>
+<option>C4</option>
+<option>C5</option>
+<option>C6</option>
+<option>D7</option>
+<option>E8</option>
+<option>F9</option>
+
+
+
+</select>
+
+
+</div>
+
+
+`;
+
+
+
+}
+
+
+
+}
+
+
+
+});
+
+
+
+})
+
+
+
+.catch(error=>{
+
+
+subjectsBox.innerHTML =
+
+"<p>Error loading requirements</p>";
+
+
+
+gradesBox.innerHTML =
+
+"<p>Please try again</p>";
+
+
+
+console.log(error);
+
+
+
+});
+
+
+
+});
+
+
+
+
+
+
+
+
+// =====================================
+// PREVENT DUPLICATE ALTERNATIVES
+// =====================================
+
+
+
+document.addEventListener(
+
+"change",
+
+function(event){
+
+
+
+if(
+event.target.classList.contains(
+"alternative-select"
+)
+
+){
+
+
+
+let selects =
+document.querySelectorAll(
+".alternative-select"
+);
+
+
+
+let chosen=[];
+
+
+
+
+
+selects.forEach(select=>{
+
+
+if(select.value){
+
+chosen.push(select.value);
+
+}
+
+
+});
+
+
+
+
+
+
+selects.forEach(select=>{
+
+
+Array.from(select.options)
+
+.forEach(option=>{
+
+
+if(option.value===""){
+
+return;
+
+}
+
+
+
+option.disabled =
+
+chosen.includes(option.value)
+
+&&
+
+option.value !== select.value;
+
+
+
+});
+
+
+});
+
+
+
+}
+
+
+
+});
+
+
+
+</script>
+
+
+</body>
+
+</html>

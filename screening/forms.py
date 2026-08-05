@@ -8,70 +8,86 @@ GRADE_CHOICES = [
     ("C4", "C4"),
     ("C5", "C5"),
     ("C6", "C6"),
-]
-
-SITTING_CHOICES = [
-    ("1", "One Sitting"),
-    ("2", "Two Sittings"),
+    ("D7", "D7"),
+    ("E8", "E8"),
+    ("F9", "F9"),
 ]
 
 
 class ScreeningForm(forms.Form):
+
     course = forms.ModelChoiceField(
-        queryset=Course.objects.all(),
-        empty_label="Select Course",
-        widget=forms.Select(attrs={
-            "class": "form-select"
-        })
+        queryset=Course.objects.order_by("name"),
+        empty_label="Select Course"
     )
 
     jamb_score = forms.IntegerField(
         min_value=0,
-        max_value=400,
-        widget=forms.NumberInput(attrs={
-            "class": "form-control",
-            "placeholder": "Enter your JAMB score"
-        })
+        max_value=400
     )
 
     sittings = forms.ChoiceField(
-        choices=SITTING_CHOICES,
-        widget=forms.RadioSelect(attrs={
-            "class": "form-check-input"
-        })
+        choices=[
+            (1, "One Sitting"),
+            (2, "Two Sittings"),
+        ]
     )
 
-    english = forms.ChoiceField(
-        choices=GRADE_CHOICES,
-        widget=forms.Select(attrs={
-            "class": "form-select"
-        })
-    )
+    SUBJECTS = [
+        "English Language",
+        "Mathematics",
+        "Biology",
+        "Chemistry",
+        "Physics",
+        "Agricultural Science",
+        "Economics",
+        "Government",
+        "History",
+        "Geography",
+        "Commerce",
+        "Financial Accounting",
+        "Book Keeping",
+        "Literature in English",
+        "Christian Religious Knowledge",
+        "Islamic Religious Knowledge",
+        "French Language",
+        "Yoruba Language",
+        "Igbo Language",
+        "Hausa Language",
+        "Further Mathematics",
+        "Technical Drawing",
+        "Fine Art",
+        "Home Economics",
+        "Food and Nutrition",
+        "Health Science",
+        "Data Processing",
+        "Computer Studies",
+        "Information and Communication Technology",
+        "Statistics",
+        "Business Studies",
+        "Marketing",
+        "Office Practice",
+        "Basic Science",
+        "Basic Electricity",
+        "Building Construction",
+        "Elementary Surveying",
+        "Animal Husbandry",
+        "Social Studies",
+        "Civic Education",
+        "Music",
+    ]
 
-    mathematics = forms.ChoiceField(
-        choices=GRADE_CHOICES,
-        widget=forms.Select(attrs={
-            "class": "form-select"
-        })
-    )
+    SUBJECT_CHOICES = [("", "Select Subject")] + [
+        (s, s) for s in SUBJECTS
+    ]
 
-    subject3 = forms.ChoiceField(
-        choices=GRADE_CHOICES,
-        widget=forms.Select(attrs={
-            "class": "form-select"
-        })
-    )
+    for i in range(1, 10):
+        locals()[f"subject_{i}"] = forms.ChoiceField(
+            choices=SUBJECT_CHOICES,
+            required=False,
+        )
 
-    subject4 = forms.ChoiceField(
-        choices=GRADE_CHOICES,
-        widget=forms.Select(attrs={
-            "class": "form-select"
-        })
-    )
-
-    subject5 = forms.ChoiceField(
-        choices=GRADE_CHOICES,
-        widget=forms.Select(attrs={
-            "class": "form-select"
-        })
-    )
+        locals()[f"grade_{i}"] = forms.ChoiceField(
+            choices=GRADE_CHOICES,
+            required=False,
+        )

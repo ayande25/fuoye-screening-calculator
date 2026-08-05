@@ -1,187 +1,235 @@
 from django.core.management.base import BaseCommand
-from screening.models import (
-    Faculty,
-    Subject,
-    Course,
-    CourseRequirement,
-)
+
+from .utils import seed_course
 
 
 class Command(BaseCommand):
-    help = "Seed Faculty of Arts courses and O'Level requirements"
 
-    def handle(self, *args, **kwargs):
+    help = "Seed Faculty of Arts O'Level requirements"
 
-        arts_faculty, _ = Faculty.objects.get_or_create(
-            name="Faculty of Arts"
-        )
 
-        arts_data = {
-            "English And Literary Studies": {
+    def handle(self, *args, **options):
+
+        faculty = "Faculty of Arts"
+
+
+        courses = [
+
+            {
+                "name": "English And Literary Studies",
                 "cutoff": 66.35,
-                "requirements": [
-                    ("Mathematics", []),
-                    ("English Language", []),
-                    ("Literature in English", []),
-                    ("Government", [
-                        "Economics",
-                        "History",
-                        "Geography",
-                        "Civic Education",
-                        "Igbo Language",
-                        "Christian Religious Knowledge",
-                        "Islamic Religious Knowledge",
-                        "Yoruba Language",
-                        "French Language",
-                    ]),
+
+                "compulsory": [
+                    "English Language",
+                    "Mathematics",
+                    "Literature in English",
+                ],
+
+                "alternative_groups": [
+                    {
+                        "required": 2,
+                        "subjects": [
+                            "Government",
+                            "Economics",
+                            "History",
+                            "Geography",
+                            "Civic Education",
+                            "Igbo Language",
+                            "Christian Religious Knowledge",
+                            "Islamic Religious Knowledge",
+                            "Social Studies",
+                            "Yoruba Language",
+                            "French Language",
+                        ],
+                    },
                 ],
             },
 
-            "History And International Studies": {
+
+            {
+                "name": "History And International Studies",
                 "cutoff": 67.90,
-                "requirements": [
-                    ("Mathematics", []),
-                    ("English Language", []),
-                    ("Government", ["History"]),
-                    ("Literature in English", [
-                        "Christian Religious Knowledge",
-                        "Islamic Religious Knowledge",
-                        "Yoruba Language",
-                        "Igbo Language",
-                        "Geography",
-                        "Economics",
-                    ]),
+
+                "compulsory": [
+                    "English Language",
+                    "Mathematics",
+                ],
+
+                "compulsory_groups": [
+                    {
+                        "name": "Government or History",
+                        "required": 1,
+                        "subjects": [
+                            "Government",
+                            "History",
+                        ],
+                    },
+                ],
+
+                "alternative_groups": [
+                    {
+                        "required": 2,
+                        "subjects": [
+                            "Civic Education",
+                            "Christian Religious Knowledge",
+                            "French Language",
+                            "Geography",
+                            "Islamic Religious Knowledge",
+                            "Literature in English",
+                            "Hausa Language",
+                            "Yoruba Language",
+                            "Igbo Language",
+                        ],
+                    },
                 ],
             },
 
-            "Linguistics and Languages": {
+
+            {
+                "name": "Linguistics and Languages",
                 "cutoff": 63.70,
-                "requirements": [
-                    ("Mathematics", []),
-                    ("English Language", []),
-                    ("Yoruba Language", [
-                        "Government",
-                        "Computer Studies",
-                        "Agricultural Science",
-                        "Biology",
-                        "Economics",
-                        "History",
-                        "Geography",
-                        "Civic Education",
-                        "Igbo Language",
-                        "Christian Religious Knowledge",
-                        "Islamic Religious Knowledge",
-                        "Social Studies",
-                        "French Language",
-                        "Literature in English",
-                    ]),
+
+                "compulsory": [
+                    "English Language",
+                    "Mathematics",
+                ],
+
+                "alternative_groups": [
+                    {
+                        "required": 3,
+                        "subjects": [
+                            "Yoruba Language",
+                            "Government",
+                            "Computer Studies",
+                            "Agricultural Science",
+                            "Biology",
+                            "Economics",
+                            "History",
+                            "Geography",
+                            "Civic Education",
+                            "Igbo Language",
+                            "Christian Religious Knowledge",
+                            "Islamic Religious Knowledge",
+                            "Social Studies",
+                            "French Language",
+                            "Literature in English",
+                        ],
+                    },
                 ],
             },
-
-            "Theatre And Media Arts": {
+            {
+                "name": "Theatre And Media Arts",
                 "cutoff": 64.40,
-                "requirements": [
-                    ("Mathematics", []),
-                    ("English Language", []),
-                    ("Literature in English", []),
-                    ("Government", [
-                        "Economics",
-                        "History",
-                        "Geography",
-                        "Civic Education",
-                        "Igbo Language",
-                        "Christian Religious Knowledge",
-                        "Islamic Religious Knowledge",
-                        "Yoruba Language",
-                        "French Language",
-                    ]),
+
+                "compulsory": [
+                    "English Language",
+                    "Mathematics",
+                    "Literature in English",
+                ],
+
+                "alternative_groups": [
+                    {
+                        "required": 2,
+                        "subjects": [
+                            "Government",
+                            "Economics",
+                            "History",
+                            "Geography",
+                            "Civic Education",
+                            "Igbo Language",
+                            "Christian Religious Knowledge",
+                            "Islamic Religious Knowledge",
+                            "Social Studies",
+                            "Yoruba Language",
+                            "French Language",
+                        ],
+                    },
                 ],
             },
 
-            "Philosophy": {
+
+            {
+                "name": "Philosophy",
                 "cutoff": 60.35,
-                "requirements": [
-                    ("English Language", []),
-                    ("Mathematics", []),
-                    ("Literature in English", [
-                        "History",
-                        "French Language",
-                        "Yoruba Language",
-                        "Hausa Language",
-                        "Geography",
-                        "Physics",
-                        "Economics",
-                        "Government",
-                        "Igbo Language",
-                        "Christian Religious Knowledge",
-                        "Islamic Religious Knowledge",
-                    ]),
+
+                "compulsory": [
+                    "English Language",
+                    "Mathematics",
+                ],
+
+                "alternative_groups": [
+                    {
+                        "required": 3,
+                        "subjects": [
+                            "Literature in English",
+                            "History",
+                            "French Language",
+                            "Yoruba Language",
+                            "Hausa Language",
+                            "Geography",
+                            "Physics",
+                            "Economics",
+                            "Government",
+                            "Igbo Language",
+                            "Christian Religious Knowledge",
+                            "Islamic Religious Knowledge",
+                        ],
+                    },
                 ],
             },
 
-            "Religious Studies": {
+
+            {
+                "name": "Religious Studies",
                 "cutoff": 52.95,
-                "requirements": [
-                    ("English Language", []),
-                    ("Mathematics", []),
-                    ("Christian Religious Knowledge", [
-                        "Islamic Religious Knowledge",
-                        "Literature in English",
-                        "History",
-                        "French Language",
-                        "Yoruba Language",
-                        "Hausa Language",
-                        "Geography",
-                        "Economics",
-                        "Government",
-                        "Igbo Language",
-                    ]),
+
+                "compulsory": [
+                    "English Language",
+                    "Mathematics",
+                ],
+
+                "alternative_groups": [
+                    {
+                        "required": 3,
+                        "subjects": [
+                            "Literature in English",
+                            "History",
+                            "French Language",
+                            "Yoruba Language",
+                            "Hausa Language",
+                            "Geography",
+                            "Physics",
+                            "Economics",
+                            "Government",
+                            "Igbo Language",
+                            "Christian Religious Knowledge",
+                            "Islamic Religious Knowledge",
+                        ],
+                    },
                 ],
             },
-        }
 
-        for course_name, data in arts_data.items():
+        ]
 
-            course, _ = Course.objects.get_or_create(
-                name=course_name,
-                defaults={
-                    "faculty": arts_faculty,
-                    "last_cutoff": data["cutoff"],
-                },
+
+        for course in courses:
+
+            seed_course(
+                faculty_name=faculty,
+                course_name=course["name"],
+                cutoff=course["cutoff"],
+                compulsory=course.get("compulsory"),
+                compulsory_groups=course.get("compulsory_groups"),
+                alternatives=course.get("alternatives"),
+                alternative_groups=course.get("alternative_groups"),
             )
-
-            course.faculty = arts_faculty
-            course.last_cutoff = data["cutoff"]
-            course.save()
-
-            CourseRequirement.objects.filter(course=course).delete()
-
-            for order, (main_subject, alternatives) in enumerate(
-                data["requirements"],
-                start=1,
-            ):
-
-                subject, _ = Subject.objects.get_or_create(
-                    name=main_subject
-                )
-
-                requirement = CourseRequirement.objects.create(
-                    course=course,
-                    subject=subject,
-                    order=order,
-                )
-
-                for alt in alternatives:
-                    alt_subject, _ = Subject.objects.get_or_create(
-                        name=alt
-                    )
-                    requirement.alternative_subjects.add(alt_subject)
 
             self.stdout.write(
                 self.style.SUCCESS(
-                    f"✓ {course_name} seeded successfully."
+                    f"✓ {course['name']} seeded successfully."
                 )
             )
+
 
         self.stdout.write(
             self.style.SUCCESS(

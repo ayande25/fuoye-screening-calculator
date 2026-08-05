@@ -1,70 +1,107 @@
 from django.core.management.base import BaseCommand
-from screening.models import (
-    Faculty,
-    Subject,
-    Course,
-    CourseRequirement,
-)
+
+from .utils import seed_course
 
 
 class Command(BaseCommand):
-    help = "Seed Faculty of Basic Medical Sciences courses and O'Level requirements"
 
-    def handle(self, *args, **kwargs):
+    help = "Seed Faculty of Basic Medical Sciences O'Level requirements"
 
-        faculty, _ = Faculty.objects.get_or_create(
-            name="Faculty of Basic Medical Sciences"
-        )
 
-        courses = {
-            "Anatomy": 66.15,
-            "Medical Laboratory Science": 75.70,
-            "Nursing": 78.55,
-            "Physiology": 65.80,
-            "Radiography and Radiation Science": 74.05,
-        }
+    def handle(self, *args, **options):
 
-        requirements = [
-            "English Language",
-            "Mathematics",
-            "Biology",
-            "Physics",
-            "Chemistry",
+        faculty = "Faculty of Basic Medical Sciences"
+
+
+        courses = [
+
+            {
+                "name": "Anatomy",
+                "cutoff": 66.15,
+
+                "compulsory": [
+                    "English Language",
+                    "Mathematics",
+                    "Biology",
+                    "Physics",
+                    "Chemistry",
+                ],
+            },
+
+
+            {
+                "name": "Medical Laboratory Science",
+                "cutoff": 75.70,
+
+                "compulsory": [
+                    "English Language",
+                    "Mathematics",
+                    "Biology",
+                    "Physics",
+                    "Chemistry",
+                ],
+            },
+
+
+            {
+                "name": "Nursing",
+                "cutoff": 78.55,
+
+                "compulsory": [
+                    "English Language",
+                    "Mathematics",
+                    "Biology",
+                    "Physics",
+                    "Chemistry",
+                ],
+            },
+
+
+            {
+                "name": "Physiology",
+                "cutoff": 65.80,
+
+                "compulsory": [
+                    "English Language",
+                    "Mathematics",
+                    "Biology",
+                    "Physics",
+                    "Chemistry",
+                ],
+            },
+
+
+            {
+                "name": "Radiography and Radiation Science",
+                "cutoff": 74.05,
+
+                "compulsory": [
+                    "English Language",
+                    "Mathematics",
+                    "Biology",
+                    "Physics",
+                    "Chemistry",
+                ],
+            },
+
         ]
 
-        for course_name, cutoff in courses.items():
 
-            course, _ = Course.objects.get_or_create(
-                name=course_name,
-                defaults={
-                    "faculty": faculty,
-                    "last_cutoff": cutoff,
-                },
+        for course in courses:
+
+            seed_course(
+                faculty_name=faculty,
+                course_name=course["name"],
+                cutoff=course["cutoff"],
+                compulsory=course["compulsory"],
             )
-
-            course.faculty = faculty
-            course.last_cutoff = cutoff
-            course.save()
-
-            CourseRequirement.objects.filter(course=course).delete()
-
-            for order, subject_name in enumerate(requirements, start=1):
-
-                subject, _ = Subject.objects.get_or_create(
-                    name=subject_name
-                )
-
-                CourseRequirement.objects.create(
-                    course=course,
-                    subject=subject,
-                    order=order,
-                )
 
             self.stdout.write(
                 self.style.SUCCESS(
-                    f"✓ {course_name} seeded successfully."
+                    f"✓ {course['name']} seeded successfully."
                 )
             )
+
 
         self.stdout.write(
             self.style.SUCCESS(

@@ -1,14 +1,50 @@
-[
-    {
-        "model": "screening.courserequirement",
-        "pk": 1,
-        "fields": {
-            "course": 1,
-            "subject": 11,
-            "is_compulsory": true,
-            "group": 1,
-            "order": 1,
-            "alternative_subjects": []
-        }
-    }
-]
+def course_requirements(request, course_id):
+
+    course = get_object_or_404(
+        Course,
+        id=course_id
+    )
+
+
+    subjects = []
+
+
+    for group in course.requirement_groups.all().order_by("order"):
+
+        options = []
+
+
+        for item in group.subjects.all():
+
+            options.append({
+
+                "id": item.subject.id,
+
+                "name": item.subject.name
+
+            })
+
+
+        subjects.append({
+
+            "id": group.id,
+
+            "type": group.group_type,
+
+            "name": group.name,
+
+            "required_number": group.required_number,
+
+            "options": options
+
+        })
+
+
+
+    return JsonResponse({
+
+        "course": course.name,
+
+        "subjects": subjects
+
+    })

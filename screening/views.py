@@ -1,104 +1,287 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from django.http import JsonResponse
 
-from .forms import ScreeningForm
-from .constants import GRADE_POINTS, SITTING_POINTS
-from .models import CourseRequirement
+from .models import Course
+from .constants import SITTING_POINTS
+from .utils import calculate_screening_point
 
 
-def home(request):
-    result = None
+
+def course_checker(request, selected_course=None):
+
+    courses = Course.objects.all()
+
+    context = {
+        "courses": courses
+    }
+
 
     if request.method == "POST":
-        form = ScreeningForm(request.POST)
 
-        if form.is_valid():
-            course = form.cleaned_data["course"]
-            jamb_score = form.cleaned_data["jamb_score"]
-            sittings = form.cleaned_data["sittings"]
 
-            grades = [
-                form.cleaned_data["english"],
-                form.cleaned_data["mathematics"],
-                form.cleaned_data["subject3"],
-                form.cleaned_data["subject4"],
-                form.cleaned_data["subject5"],
-            ]
+        course_id = request.POST.get("course")
 
-            # Calculate O'Level Points
-            olevel_points = sum(
-                GRADE_POINTS[grade]
-                for grade in grades
-            )
 
-            # Calculate JAMB Points
-            jamb_points = (jamb_score / 400) * 60
+        jamb_score = int(
+            request.POST.get("jamb_score")
+        )
 
-            # Sitting Points
-            sitting_points = SITTING_POINTS[sittings]
 
-            # Aggregate Score
-            aggregate = (
-                jamb_points
-                + olevel_points
-                + sitting_points
-            )
+        sitting = request.POST.get("sitting")
 
-            # Compare with course cutoff
-            qualified = aggregate >= course.last_cutoff
 
-            result = {
-                "course": course.name,
-                "faculty": course.faculty.name,
-                "jamb_score": jamb_score,
-                "jamb_points": round(jamb_points, 2),
-                "olevel_points": olevel_points,
-                "sitting_points": sitting_points,
-                "aggregate": round(aggregate, 2),
-                "cutoff": course.last_cutoff,
-                "qualified": qualified,
-            }
 
-    else:
-        form = ScreeningForm()
+        course = get_object_or_404(
+            Course,
+            id=course_id
+        )
 
-    return render(
-        request,
-        "screening/home.html",
-        {
-            "form": form,
+
+
+        grades = []
+
+
+
+        for key, value in request.POST.items():
+
+            if (
+                key.startswith("grade_")
+                or
+                key.startswith("alternative_grade_")
+            ):
+
+                if value:
+
+                    grades.append(value)
+
+
+
+
+        sitting_point = SITTING_POINTS.get(
+            sitting,
+            0
+        )
+
+
+
+        result = calculate_screening_point(
+
+            jamb_score,
+
+            grades,
+
+            sitting_point
+
+        )
+
+
+
+        cutoff = float(
+            course.last_cutoff
+        )
+
+
+
+        total = result["total"]
+
+
+
+        difference = round(
+            total - cutoff,
+            2
+        )
+
+
+
+        if difference >= 5:
+
+            status = "Strong Admission Chance"
+
+
+        elif difference >= 0:
+
+            status = "Competitive"
+
+
+        elif difference >= -5:
+
+            status = "Close to Cutoff"
+
+
+        else:
+
+            status = "Below Cutoff"
+
+
+
+
+        context.update({
+
+            "courses": courses,
+
             "result": result,
-        },
-    )
 
+            "selected_course": course,
 
-def course_subjects(request, course_id):
+            "cutoff": cutoff,
 
-    requirements = (
-        CourseRequirement.objects
-        .filter(course_id=course_id)
-        .prefetch_related("alternative_subjects")
-        .order_by("order")
-    )
+            "difference": difference,
 
-    data = []
+            "status": status,
 
-    for requirement in requirements:
+            "jamb_score": request.POST.get(
+                "jamb_score",
+                ""
+            ),
 
-        subject_name = requirement.subject.name
+            "selected_sitting": request.POST.get(
+                "sitting",
+                ""
+            ),
 
-        alternatives = requirement.alternative_subjects.all()
+            "selected_course_id": request.POST.get(
+                "course",
+                ""
+            ),
 
-        if alternatives.exists():
-            alternative_names = [
-                subject.name for subject in alternatives
-            ]
+            "submitted_grades": request.POST,
 
-            subject_name += " / " + " / ".join(alternative_names)
-
-        data.append({
-            "name": subject_name,
-            "order": requirement.order,
         })
 
-    return JsonResponse(data, safe=False)
+
+
+    return render(
+
+        request,
+
+        "screening/checker.html",
+
+        context
+
+    )
+
+
+
+
+
+
+
+def course_requirements(request, course_id):
+
+
+    course = get_object_or_404(
+
+        Course,
+
+        id=course_id
+
+    )
+
+
+
+    subjects = []
+
+
+
+    groups = course.requirement_groups.prefetch_related(
+
+        "subjects__subject"
+
+    ).order_by("order")
+
+
+
+
+    for group in groups:
+
+
+
+        data = {
+
+            "position": group.order,
+
+            "type": group.group_type,
+
+            "name": group.name,
+
+            "required_number": group.required_number,
+
+        }
+
+
+
+
+        if group.group_type == "COMPULSORY":
+
+
+
+            item = group.subjects.first()
+
+
+
+            if item:
+
+
+                data["subject"] = {
+
+                    "id": item.subject.id,
+
+                    "name": item.subject.name
+
+                }
+
+
+
+            else:
+
+
+                data["subject"] = None
+
+
+
+
+
+
+        else:
+
+
+
+            options = []
+
+
+
+            for item in group.subjects.all():
+
+
+
+                options.append({
+
+                    "id": item.subject.id,
+
+                    "name": item.subject.name
+
+                })
+
+
+
+
+            data["options"] = options
+
+
+
+
+
+        subjects.append(data)
+
+
+
+
+
+
+    return JsonResponse({
+
+        "course": course.name,
+
+        "subjects": subjects
+
+    })

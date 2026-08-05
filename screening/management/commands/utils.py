@@ -2,29 +2,28 @@ from screening.models import (
     Faculty,
     Subject,
     Course,
-    CourseRequirement,
+    RequirementGroup,
+    RequirementSubject,
 )
 
 
 def get_subject(name):
-    """
-    Return a Subject instance, creating it if necessary.
-    """
-    subject, _ = Subject.objects.get_or_create(name=name)
+    subject, _ = Subject.objects.get_or_create(
+        name=name
+    )
+
     return subject
 
 
-def seed_course(faculty_name, course_name, cutoff, requirements):
-    """
-    Seed a single course and its O'Level requirements.
-
-    requirements = [
-        ("English Language", []),
-        ("Mathematics", []),
-        ("Physics", ["Further Mathematics"]),
-    ]
-    """
-
+def seed_course(
+        faculty_name,
+        course_name,
+        cutoff,
+        compulsory=None,
+        alternatives=None,
+        alternative_groups=None,
+        compulsory_groups=None,
+):
     faculty, _ = Faculty.objects.get_or_create(
         name=faculty_name
     )
@@ -34,31 +33,102 @@ def seed_course(faculty_name, course_name, cutoff, requirements):
         defaults={
             "faculty": faculty,
             "last_cutoff": cutoff,
-        },
+        }
     )
 
-    # Update existing course
     course.faculty = faculty
     course.last_cutoff = cutoff
-    course.save(update_fields=["faculty", "last_cutoff"])
+    course.save()
 
     # Remove old requirements
-    CourseRequirement.objects.filter(course=course).delete()
+    course.requirement_groups.all().delete()
 
-    for order, (subject_name, alternatives) in enumerate(
-        requirements,
-        start=1,
-    ):
+    order = 1
 
-        requirement = CourseRequirement.objects.create(
-            course=course,
-            subject=get_subject(subject_name),
-            order=order,
-        )
+    # ======================
+    # OLD STYLE COMPULSORY
+    # ======================
 
-        if alternatives:
-            requirement.alternative_subjects.set(
-                [get_subject(name) for name in alternatives]
+    if compulsory:
+
+        for subject_name in compulsory:
+            group = RequirementGroup.objects.create(
+                course=course,
+                name=subject_name,
+                group_type="COMPULSORY",
+                required_number=1,
+                order=order,
             )
 
-    return course
+            RequirementSubject.objects.create(
+                group=group,
+                subject=get_subject(subject_name),
+            )
+
+            order += 1
+
+    # ======================
+    # NEW STYLE COMPULSORY GROUPS
+    # ======================
+
+    if compulsory_groups:
+
+        for group_data in compulsory_groups:
+
+            group = RequirementGroup.objects.create(
+                course=course,
+                name=group_data["name"],
+                group_type="COMPULSORY",
+                required_number=group_data["required"],
+                order=order,
+            )
+
+            for subject_name in group_data["subjects"]:
+                RequirementSubject.objects.create(
+                    group=group,
+                    subject=get_subject(subject_name),
+                )
+
+            order += 1
+
+    # ======================
+    # OLD STYLE ALTERNATIVES
+    # ======================
+
+    if alternative_groups is None and alternatives:
+        alternative_groups = [
+            {
+                "name": "Alternative Subjects",
+                "required": 2,
+                "subjects": alternatives,
+            }
+        ]
+
+    # ======================
+    # NEW STYLE ALTERNATIVE GROUPS
+    # ======================
+
+    if alternative_groups:
+
+        for group_data in alternative_groups:
+
+            group = RequirementGroup.objects.create(
+                course=course,
+                name=group_data.get(
+                    "name",
+                    f"Choose {group_data['required']} alternative subjects"
+                ),
+                group_type="ALTERNATIVE",
+                required_number=group_data["required"],
+                order=order,
+            )
+
+            for subject_name in group_data["subjects"]:
+                RequirementSubject.objects.create(
+                    group=group,
+                    subject=get_subject(subject_name),
+                )
+
+            order += 1
+
+            return course
