@@ -1,6 +1,7 @@
 from django.shortcuts import render, get_object_or_404
 from django.http import JsonResponse
-
+from django.http import HttpResponse
+from django.contrib.sitemaps import Sitemap
 from .models import Course
 from .constants import SITTING_POINTS
 from .utils import calculate_screening_point
@@ -285,3 +286,11 @@ def course_requirements(request, course_id):
         "subjects": subjects
 
     })
+
+def robots_txt(request):
+    content = """User-agent: *
+Allow: /
+
+Sitemap: https://fuoye-screening-calculator.onrender.com/sitemap.xml
+"""
+    return HttpResponse(content, content_type="text/plain")
