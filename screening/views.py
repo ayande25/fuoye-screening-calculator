@@ -287,6 +287,9 @@ def course_requirements(request, course_id):
 
     })
 
+from django.http import HttpResponse
+
+
 def robots_txt(request):
     content = """User-agent: *
 Allow: /
