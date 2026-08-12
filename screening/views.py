@@ -290,7 +290,6 @@ def course_requirements(request, course_id):
 def robots_txt(request):
     content = """User-agent: *
 Allow: /
-
 Sitemap: https://fuoye-screening-calculator.onrender.com/sitemap.xml
 """
     return HttpResponse(content, content_type="text/plain")
